@@ -1,0 +1,87 @@
+theme.css Setup
+When starting a new Make file, replace the default :root and .dark blocks in /src/styles/theme.css with the Unfurl token mapping. Key structure:
+
+:root {
+  --unfurl-hero:       #4F0C28;
+  --unfurl-secondary:  #BAD797;
+  --unfurl-accent-1:   #5C3A2E;
+  --unfurl-accent-2:   #A3B4D4;
+  --unfurl-neutral:    #DED8D0;
+  --unfurl-surface:    #F2EEE8;
+  --unfurl-dark:       #2A0818;
+
+  --background: var(--unfurl-surface);
+  --foreground: var(--unfurl-dark);
+  --primary: var(--unfurl-hero);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--unfurl-secondary);
+  --secondary-foreground: var(--unfurl-dark);
+  --muted: var(--unfurl-neutral);
+  --muted-foreground: var(--unfurl-accent-2);
+  --accent: var(--unfurl-accent-1);
+  --accent-foreground: #FFFFFF;
+  --border: var(--unfurl-neutral);
+  --ring: var(--unfurl-accent-2);
+  /* ... remaining slots follow same pattern */
+}
+Add to @theme inline:
+
+--color-unfurl-hero:      var(--unfurl-hero);
+--color-unfurl-secondary: var(--unfurl-secondary);
+--color-unfurl-accent-1:  var(--unfurl-accent-1);
+--color-unfurl-accent-2:  var(--unfurl-accent-2);
+--color-unfurl-neutral:   var(--unfurl-neutral);
+--color-unfurl-surface:   var(--unfurl-surface);
+--color-unfurl-dark:      var(--unfurl-dark);
+Brand Direction ✓ LOCKED
+Studio-grade identity, not typical app UI
+Looks like a brand that happens to live on a phone
+Inspired by: Ashfall/Aptos, Gärde/Nicoya, Studio Mast/Foreign Waters
+Confident and refined, not cutesy or playful
+Color-blocking as core layout device
+Tone of Voice ✓ LOCKED
+Friendly, not fussy
+Knowledgeable friend who happens to be great with plants
+Encouraging, never condescending
+Specific without clinical
+Humor welcome, jargon not
+Example: "Bright spot, no direct sun — think reading nook, not beach day"
+UI Components ✓ LOCKED
+Cards: 24px border radius, subtle shadow, 1px border
+Buttons: fully rounded pills
+Status: color-coded mood pills with dots (Glowing = Secondary/matcha, Thirsty = Accent 1/chocolate, Dormant = Neutral, Unfurling = Secondary/matcha)
+Bottom nav: HOME · PLANTS · JOURNAL · ME (mono stack, 10px, uppercase, 1.5px tracking)
+Color-blocked sections as large pastel backgrounds using Surface, Neutral, Hero, Dark
+Input borders: 2px solid Hero at 30% opacity (focused), Dark at 10% (unfocused)
+Dark surfaces: sidebar/dark cards use #3A1020 (mid-tone), #351030 (card)
+Icons: 1.5px stroke, rounded caps, botanical line style
+TECHNICAL DECISIONS ✓ LOCKED
+PWA — Progressive Web App. Add to Home Screen from Safari. No App Store.
+Stack — Figma Make → GitHub → Vercel
+iOS 16.4+ required for push notifications
+Storage — Local storage + static JSON plant database to start. Supabase later for cross-device sync.
+Viewport — 390px mobile target
+Vision AI — Monthly photo analysis (Claude vision or similar) for plant-specific responses
+FILES CREATED (previous sessions)
+In /mnt/user-data/outputs/:
+
+color-saturation-explorer.html — Three palette options in phone mockups (Muted / Warm Pop / Bold) — SUPERSEDED by Plum & Matcha
+app-feature-map.html — v1 feature map (OUTDATED — had linear progression model)
+unfurl-feature-map-v2.html — v2 feature map (CURRENT — correct cyclical model)
+Mix & Match Studio (separate Figma Make file):
+
+Interactive specimen studio with locked Plum & Matcha palette
+Phone mockups across 8 screen variants (onboarding, home, detail, greenhouse, journal, unfurl, settings, dark)
+Full type scale, colour blocks, component patterns, contrast audit
+Token mapping reference showing --unfurl-* → shadcn/Tailwind slot connections
+WHAT'S NEXT
+Lock color palette ✓ Done — Plum & Matcha
+Build Figma Make style prefix ✓ Done — token system in theme.css, handoff prompt ready
+Start building screens — suggested order: Home → Plant Detail → Daily Tend → Monthly Photo
+Deploy PWA — Figma Make → GitHub → Vercel
+USER CONTEXT
+Design-literate, references studio-grade brand identities
+Based in Lisbon, Portugal
+Wants the app to look like a brand that happens to live on a phone
+Rejected: cutesy/playful, aqua green, navy, "bloomie" (original name)
+Wants: warm tones, color-blocking, confident and refined, editorial DTC feel

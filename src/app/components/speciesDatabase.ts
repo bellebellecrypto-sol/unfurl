@@ -1,0 +1,358 @@
+import type { Mood, PlantCategory, Potting } from "./plantData";
+
+export interface SpeciesInfo {
+  species: string;
+  latinName: string;
+  categories: PlantCategory[];
+  wateringFrequencyDays: number;
+  light: string;
+  humidity: string;
+  potting: Potting;
+  tempRange: string;
+  soilMix: string;
+  toxicToPets: boolean;
+  personality: string;
+  personalityQuotes: Record<Mood, string>;
+}
+
+// Category assignments are botanically fact-checked.
+// Plants CAN belong to multiple categories — these are horticultural
+// groupings, not strict taxonomy, and overlap is common and correct:
+//   Monstera       → tropical + vine (hemiepiphytic climbing aroid, Araceae)
+//   Fiddle Leaf Fig → tropical + tree (Ficus lyrata, grows 40-50 ft in wild)
+//   Snake Plant    → succulent + rosette (thick water-storing leaves in rosette)
+//   Boston Fern    → fern (true pteridophyte, Nephrolepidaceae)
+//   Golden Pothos  → tropical + vine (epiphytic climbing vine, Araceae)
+//   Cactus         → succulent (all cacti are succulents, Cactaceae ⊂ succulents)
+//   Peace Lily     → tropical (Araceae, herbaceous, not a vine or tree)
+//   Rubber Plant   → tropical + tree (Ficus elastica, grows 100+ ft in wild)
+//   Aloe Vera      → succulent + rosette (classic rosette succulent)
+//   ZZ Plant       → tropical (Zamioculcas, East African aroid with rhizomes)
+//   Calathea       → tropical (Marantaceae, prayer plant family)
+//   String of Pearls → succulent + vine (trailing succulent, Asteraceae)
+//   Philodendron   → tropical + vine (climbing aroid, Araceae)
+//   Spider Plant   → tropical + rosette (grass-like rosette, Asparagaceae)
+//   Jade Plant     → succulent + tree (develops thick woody trunk, Crassulaceae)
+//   Bird of Paradise → tropical (Strelitziaceae, herbaceous clumping, not a true tree)
+export const speciesDatabase: SpeciesInfo[] = [
+  {
+    species: "Monstera",
+    latinName: "Monstera deliciosa",
+    categories: ["tropical", "vine"],
+    wateringFrequencyDays: 7,
+    light: "Bright indirect",
+    humidity: "60-80%",
+    potting: "potted",
+    tempRange: "65-85 F",
+    soilMix: "Chunky aroid mix",
+    toxicToPets: true,
+    personality: "dramatic-diva",
+    personalityQuotes: {
+      glowing: "A new leaf? Oh, you're welcome for the content.",
+      settled: "Just thriving. No big deal.",
+      parched: "My soil is a desert and I'm writing my farewell letter.",
+      wilting: "This is your fault and we both know it.",
+      dormant: "Shh. I'm sleeping. Come back in spring.",
+    },
+  },
+  {
+    species: "Fiddle Leaf Fig",
+    latinName: "Ficus lyrata",
+    categories: ["tropical", "tree"],
+    wateringFrequencyDays: 7,
+    light: "Bright indirect",
+    humidity: "50-60%",
+    potting: "potted",
+    tempRange: "60-75 F",
+    soilMix: "Well-draining potting soil with perlite",
+    toxicToPets: true,
+    personality: "high-maintenance",
+    personalityQuotes: {
+      glowing: "Finally. Someone who understands haute couture.",
+      settled: "I suppose this will do.",
+      parched: "Was that a draft? I felt a draft.",
+      wilting: "I'm literally dying and you're on your phone.",
+      dormant: "Don't touch me. I'm resting.",
+    },
+  },
+  {
+    species: "Snake Plant",
+    latinName: "Sansevieria trifasciata",
+    categories: ["succulent", "rosette"],
+    wateringFrequencyDays: 14,
+    light: "Low to bright indirect",
+    humidity: "30-50%",
+    potting: "potted",
+    tempRange: "60-80 F",
+    soilMix: "Cactus & succulent mix",
+    toxicToPets: false,
+    personality: "minimalist",
+    personalityQuotes: {
+      glowing: "Purifying your air. You're welcome.",
+      settled: "Still here. Still thriving. Still unbothered.",
+      parched: "I've been fine for three weeks. Relax.",
+      wilting: "Okay, even I have limits.",
+      dormant: "Zzz.",
+    },
+  },
+  {
+    species: "Boston Fern",
+    latinName: "Nephrolepis exaltata",
+    categories: ["fern"],
+    wateringFrequencyDays: 3,
+    light: "Medium indirect",
+    humidity: "70-80%",
+    potting: "either",
+    tempRange: "60-75 F",
+    soilMix: "Peat-based with perlite",
+    toxicToPets: false,
+    personality: "needy-artist",
+    personalityQuotes: {
+      glowing: "My fronds are immaculate today.",
+      settled: "The humidity is... acceptable.",
+      parched: "I need humidity, not vibes.",
+      wilting: "I'm losing fronds and losing hope.",
+      dormant: "I'll be back when the air isn't so dry.",
+    },
+  },
+  {
+    species: "Golden Pothos",
+    latinName: "Epipremnum aureum",
+    categories: ["tropical", "vine"],
+    wateringFrequencyDays: 7,
+    light: "Low to bright indirect",
+    humidity: "50-70%",
+    potting: "potted",
+    tempRange: "60-80 F",
+    soilMix: "Standard potting mix with perlite",
+    toxicToPets: true,
+    personality: "chill-surfer",
+    personalityQuotes: {
+      glowing: "Dude, I'm vibing so hard right now.",
+      settled: "Oh, you remembered me. Cool.",
+      parched: "Bro... water?",
+      wilting: "Not chill, man. Not chill at all.",
+      dormant: "Taking a nap. Catch you later.",
+    },
+  },
+  {
+    species: "Cactus",
+    latinName: "Cereus peruvianus",
+    categories: ["succulent"],
+    wateringFrequencyDays: 21,
+    light: "Direct sun",
+    humidity: "20-40%",
+    potting: "either",
+    tempRange: "55-80 F",
+    soilMix: "Sandy cactus mix with pumice",
+    toxicToPets: false,
+    personality: "desert-philosopher",
+    personalityQuotes: {
+      glowing: "The desert blooms for those who wait.",
+      settled: "Patience is my superpower.",
+      parched: "I've seen worse droughts.",
+      wilting: "Even the desert has its limits.",
+      dormant: "I'm contemplating existence. Don't interrupt.",
+    },
+  },
+  {
+    species: "Peace Lily",
+    latinName: "Spathiphyllum wallisii",
+    categories: ["tropical"],
+    wateringFrequencyDays: 5,
+    light: "Low to medium indirect",
+    humidity: "50-70%",
+    potting: "potted",
+    tempRange: "65-80 F",
+    soilMix: "Rich well-draining mix",
+    toxicToPets: true,
+    personality: "gentle-soul",
+    personalityQuotes: {
+      glowing: "My blooms bring peace to this room.",
+      settled: "I'm content where I am.",
+      parched: "I'm drooping. That's my signal.",
+      wilting: "Please. I'm begging you. Water.",
+      dormant: "Resting... blooming takes energy.",
+    },
+  },
+  {
+    species: "Rubber Plant",
+    latinName: "Ficus elastica",
+    categories: ["tropical", "tree"],
+    wateringFrequencyDays: 10,
+    light: "Medium to bright indirect",
+    humidity: "40-60%",
+    potting: "potted",
+    tempRange: "60-80 F",
+    soilMix: "Well-draining mix with bark",
+    toxicToPets: true,
+    personality: "stoic-guardian",
+    personalityQuotes: {
+      glowing: "My leaves have never been shinier.",
+      settled: "Standing tall. As always.",
+      parched: "My leaves are telling you something.",
+      wilting: "I don't ask for much. Just water.",
+      dormant: "Conserving energy. Smart, right?",
+    },
+  },
+  {
+    species: "Aloe Vera",
+    latinName: "Aloe barbadensis",
+    categories: ["succulent", "rosette"],
+    wateringFrequencyDays: 14,
+    light: "Bright direct to indirect",
+    humidity: "30-50%",
+    potting: "either",
+    tempRange: "55-80 F",
+    soilMix: "Sandy succulent mix",
+    toxicToPets: true,
+    personality: "healer",
+    personalityQuotes: {
+      glowing: "Need a burn fix? I got you.",
+      settled: "Soaking up the sun. Living my best life.",
+      parched: "Even healers need care sometimes.",
+      wilting: "I'm supposed to help YOU, not the other way around.",
+      dormant: "Recharging my healing powers.",
+    },
+  },
+  {
+    species: "ZZ Plant",
+    latinName: "Zamioculcas zamiifolia",
+    categories: ["tropical"],
+    wateringFrequencyDays: 14,
+    light: "Low to bright indirect",
+    humidity: "40-60%",
+    potting: "potted",
+    tempRange: "65-80 F",
+    soilMix: "Well-draining with perlite",
+    toxicToPets: true,
+    personality: "unkillable",
+    personalityQuotes: {
+      glowing: "You literally can't mess this up.",
+      settled: "Thriving on neglect. My specialty.",
+      parched: "Nah, I'm good for another week.",
+      wilting: "How? How did you manage this?",
+      dormant: "I'm so low-maintenance I'm basically a rock.",
+    },
+  },
+  {
+    species: "Calathea",
+    latinName: "Calathea orbifolia",
+    categories: ["tropical"],
+    wateringFrequencyDays: 5,
+    light: "Medium indirect",
+    humidity: "60-80%",
+    potting: "potted",
+    tempRange: "65-80 F",
+    soilMix: "Peat with perlite and orchid bark",
+    toxicToPets: false,
+    personality: "prayer-dancer",
+    personalityQuotes: {
+      glowing: "Watch my leaves dance at sunset.",
+      settled: "The humidity is just right today.",
+      parched: "My crispy edges are a cry for help.",
+      wilting: "I'm curling up and it's not a prayer.",
+      dormant: "Even dancers take a break.",
+    },
+  },
+  {
+    species: "String of Pearls",
+    latinName: "Senecio rowleyanus",
+    categories: ["succulent", "vine"],
+    wateringFrequencyDays: 10,
+    light: "Bright indirect",
+    humidity: "40-50%",
+    potting: "potted",
+    tempRange: "60-80 F",
+    soilMix: "Sandy succulent mix",
+    toxicToPets: true,
+    personality: "jeweler",
+    personalityQuotes: {
+      glowing: "Dripping with pearls today.",
+      settled: "Hanging around, looking gorgeous.",
+      parched: "My pearls are shriveling. Help.",
+      wilting: "I'm losing my pearls one by one.",
+      dormant: "Pearls need beauty sleep too.",
+    },
+  },
+  {
+    species: "Philodendron",
+    latinName: "Philodendron hederaceum",
+    categories: ["tropical", "vine"],
+    wateringFrequencyDays: 7,
+    light: "Medium to bright indirect",
+    humidity: "50-70%",
+    potting: "potted",
+    tempRange: "65-80 F",
+    soilMix: "Chunky aroid mix",
+    toxicToPets: true,
+    personality: "heart-shaped-romantic",
+    personalityQuotes: {
+      glowing: "Heart-shaped and full of love today.",
+      settled: "Trailing along happily.",
+      parched: "My heart-shaped leaves are drooping.",
+      wilting: "You're breaking my heart. Literally.",
+      dormant: "Resting my vines for spring.",
+    },
+  },
+  {
+    species: "Spider Plant",
+    latinName: "Chlorophytum comosum",
+    categories: ["tropical", "rosette"],
+    wateringFrequencyDays: 7,
+    light: "Bright indirect",
+    humidity: "50-70%",
+    potting: "either",
+    tempRange: "60-80 F",
+    soilMix: "Standard potting mix",
+    toxicToPets: false,
+    personality: "overachiever",
+    personalityQuotes: {
+      glowing: "Made three babies this month. You're welcome.",
+      settled: "Just here, producing oxygen and babies.",
+      parched: "Brown tips? That's your fault.",
+      wilting: "Even overachievers need water.",
+      dormant: "Planning my next batch of pups.",
+    },
+  },
+  {
+    species: "Jade Plant",
+    latinName: "Crassula ovata",
+    categories: ["succulent", "tree"],
+    wateringFrequencyDays: 14,
+    light: "Bright direct to indirect",
+    humidity: "30-50%",
+    potting: "potted",
+    tempRange: "55-75 F",
+    soilMix: "Gritty succulent mix",
+    toxicToPets: true,
+    personality: "wise-elder",
+    personalityQuotes: {
+      glowing: "Prosperity flows through my leaves.",
+      settled: "Growing slowly. Wisdom takes time.",
+      parched: "My leaves tell the story. Read them.",
+      wilting: "Even jade cracks under pressure.",
+      dormant: "Meditating. Come back later.",
+    },
+  },
+  {
+    species: "Bird of Paradise",
+    latinName: "Strelitzia reginae",
+    categories: ["tropical"],
+    wateringFrequencyDays: 7,
+    light: "Bright direct to indirect",
+    humidity: "50-70%",
+    potting: "either",
+    tempRange: "65-80 F",
+    soilMix: "Rich well-draining mix",
+    toxicToPets: true,
+    personality: "showstopper",
+    personalityQuotes: {
+      glowing: "I AM the statement piece.",
+      settled: "Looking tropical. Feeling tropical.",
+      parched: "My leaves are splitting. Not the fun kind.",
+      wilting: "I need a vacation. Preferably tropical.",
+      dormant: "Saving my energy for my big bloom.",
+    },
+  },
+];

@@ -1,0 +1,118 @@
+---
+Unfurl — src/styles/theme.css (Fever Dream palette ✓ LOCKED)
+
+This is a reference copy of the live theme file.
+The actual CSS lives at /src/styles/theme.css.
+
+---
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+
+  /* Unfurl — Fever Dream palette ✓ LOCKED */
+  --unfurl-grape:      #A23DE8;
+  --unfurl-lime:       #B8FF4A;
+  --unfurl-flamingo:   #E84890;
+  --unfurl-teal:       #2895A8;
+  --unfurl-honey:      #F0C858;
+  --unfurl-oat:        #F8F3E8;
+  --unfurl-tar:        #1E1A16;
+
+  /* Semantic aliases */
+  --unfurl-hero:       var(--unfurl-grape);
+  --unfurl-secondary:  var(--unfurl-lime);
+  --unfurl-accent-1:   var(--unfurl-teal);
+  --unfurl-accent-2:   var(--unfurl-honey);
+  --unfurl-neutral:    #E8E2D8;
+  --unfurl-surface:    var(--unfurl-oat);
+  --unfurl-dark:       var(--unfurl-tar);
+  --unfurl-destructive: var(--unfurl-flamingo);
+
+  /* Font stacks */
+  --unfurl-font-display: "Bricolage Grotesque", sans-serif;
+  --unfurl-font-body:    system-ui, -apple-system, "Segoe UI", sans-serif;
+  --unfurl-font-mono:    "IBM Plex Mono", monospace;
+
+  /* Mapped to Tailwind slots */
+  --background: var(--unfurl-oat);
+  --foreground: var(--unfurl-tar);
+  --card: var(--unfurl-oat);
+  --card-foreground: var(--unfurl-tar);
+  --popover: var(--unfurl-oat);
+  --popover-foreground: var(--unfurl-tar);
+  --primary: var(--unfurl-grape);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--unfurl-lime);
+  --secondary-foreground: var(--unfurl-tar);
+  --muted: var(--unfurl-neutral);
+  --muted-foreground: rgba(30,26,22,0.45);
+  --accent: var(--unfurl-teal);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--unfurl-flamingo);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--unfurl-neutral);
+  --input: transparent;
+  --input-background: var(--unfurl-oat);
+  --switch-background: var(--unfurl-neutral);
+  --ring: var(--unfurl-grape);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Unfurl direct palette classes */
+  --color-unfurl-grape:     var(--unfurl-grape);
+  --color-unfurl-lime:      var(--unfurl-lime);
+  --color-unfurl-flamingo:  var(--unfurl-flamingo);
+  --color-unfurl-teal:      var(--unfurl-teal);
+  --color-unfurl-honey:     var(--unfurl-honey);
+  --color-unfurl-oat:       var(--unfurl-oat);
+  --color-unfurl-tar:       var(--unfurl-tar);
+  --color-unfurl-neutral:   var(--unfurl-neutral);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; font-family: var(--unfurl-font-body); }
+  html { font-size: var(--font-size); }
+
+  h1 { font-family: var(--unfurl-font-display); font-size: 32px; font-weight: 600; line-height: 1.05; }
+  h2 { font-family: var(--unfurl-font-display); font-size: 24px; font-weight: 600; line-height: 1.1; }
+  h3 { font-family: var(--unfurl-font-display); font-size: 18px; font-weight: 600; line-height: 1.2; }
+  h4 { font-family: var(--unfurl-font-body); font-size: 16px; font-weight: 600; line-height: 1.3; }
+
+  label { font-family: var(--unfurl-font-body); font-size: 14px; font-weight: 500; line-height: 1.5; }
+  button { font-family: var(--unfurl-font-body); font-size: 14px; font-weight: 600; line-height: 1.5; }
+  input, textarea { font-family: var(--unfurl-font-body); font-size: 14px; font-weight: 400; line-height: 1.5; }
+}
+
+---

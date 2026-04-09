@@ -1,0 +1,108 @@
+---
+Unfurl — Fever Dream Palette Reference
+✓ LOCKED — matches /src/styles/theme.css
+
+This file is a canonical reference for the Fever Dream design tokens.
+The live CSS lives in /src/styles/theme.css; this is kept in /src/imports
+as a portable spec for rebuild prompts and AI context.
+
+---
+
+Core palette
+
+  Grape Soda    #A23DE8   — hero / primary / CTA
+  Acid Lime     #B8FF4A   — secondary / positive / glowing mood
+  Flamingo      #E84890   — destructive / accent / parched mood
+  Deep Teal     #2895A8   — accent-1 / dormant mood
+  Honey         #F0C858   — accent-2 / settled mood
+  Oat Milk      #F8F3E8   — surface / background
+  Tar           #1E1A16   — foreground / dark text
+  Neutral       #E8E2D8   — muted / borders
+
+---
+
+Mood tokens
+
+  --unfurl-mood-glowing:   #B8FF4A   (Acid Lime)
+  --unfurl-mood-settled:   #F0C858   (Honey)
+  --unfurl-mood-parched:   #E84890   (Flamingo)
+  --unfurl-mood-wilting:   #A23DE8   (Grape Soda)
+  --unfurl-mood-dormant:   #2895A8   (Deep Teal)
+
+---
+
+Seasonal tints (6-10% opacity over Surface)
+
+  --unfurl-season-spring:  #B8FF4A
+  --unfurl-season-summer:  #E84890
+  --unfurl-season-autumn:  #F0C858
+  --unfurl-season-winter:  #2895A8
+
+---
+
+Semantic aliases
+
+  --unfurl-hero:          var(--unfurl-grape)      Grape Soda
+  --unfurl-secondary:     var(--unfurl-lime)       Acid Lime
+  --unfurl-accent-1:      var(--unfurl-teal)       Deep Teal
+  --unfurl-accent-2:      var(--unfurl-honey)      Honey
+  --unfurl-neutral:       #E8E2D8
+  --unfurl-surface:       var(--unfurl-oat)        Oat Milk
+  --unfurl-dark:          var(--unfurl-tar)         Tar
+  --unfurl-destructive:   var(--unfurl-flamingo)   Flamingo
+
+---
+
+Tailwind slot mapping
+
+  --background             Oat Milk
+  --foreground             Tar
+  --card / --card-foreground           Oat Milk / Tar
+  --popover / --popover-foreground     Oat Milk / Tar
+  --primary / --primary-foreground     Grape Soda / #FFF
+  --secondary / --secondary-foreground Acid Lime / Tar
+  --muted / --muted-foreground         Neutral / rgba(30,26,22,0.45)
+  --accent / --accent-foreground       Deep Teal / #FFF
+  --destructive / --destructive-foreground  Flamingo / #FFF
+  --border                 Neutral
+  --ring                   Grape Soda
+  --radius                 1rem
+
+---
+
+Font stacks
+
+  --unfurl-font-display:   "Bricolage Grotesque", sans-serif
+  --unfurl-font-body:      system-ui, -apple-system, "Segoe UI", sans-serif
+  --unfurl-font-mono:      "IBM Plex Mono", monospace
+
+---
+
+Tailwind color utilities (via @theme inline)
+
+  bg-unfurl-grape / text-unfurl-grape       #A23DE8
+  bg-unfurl-lime / text-unfurl-lime         #B8FF4A
+  bg-unfurl-flamingo / text-unfurl-flamingo #E84890
+  bg-unfurl-teal / text-unfurl-teal         #2895A8
+  bg-unfurl-honey / text-unfurl-honey       #F0C858
+  bg-unfurl-oat / text-unfurl-oat           #F8F3E8
+  bg-unfurl-tar / text-unfurl-tar           #1E1A16
+  bg-unfurl-neutral / text-unfurl-neutral   #E8E2D8
+
+  bg-unfurl-mood-glowing   #B8FF4A
+  bg-unfurl-mood-settled   #F0C858
+  bg-unfurl-mood-parched   #E84890
+  bg-unfurl-mood-wilting   #A23DE8
+  bg-unfurl-mood-dormant   #2895A8
+
+---
+
+Component specs (quick ref)
+
+  Cards:       16px radius, no shadow, 1px solid rgba(0,0,0,0.06), 14px padding
+  Pill buttons: 50px radius, 600 weight, 14px
+  Mood pills:  6px dot + mono 8px uppercase
+  Bottom nav:  4 text-only tabs, mono 7px uppercase, 2px letter-spacing, 52px + 34px safe area
+  Safe area top: 54px
+
+---

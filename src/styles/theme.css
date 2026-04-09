@@ -1,0 +1,119 @@
+@custom-variant dark (&:is(.dark *));
+
+  :root {
+    --font-size: 16px;
+
+    /* Unfurl — Plum & Matcha palette ✓ LOCKED */
+    --unfurl-plum:       #4F0C28;
+    --unfurl-matcha:     #BAD797;
+    --unfurl-cherry:     #B91C3A;
+    --unfurl-chocolate:  #5C3A2E;
+    --unfurl-sage:       #A3B4D4;
+    --unfurl-neutral:    #DED8D0;
+    --unfurl-surface:    #F2EEE8;
+    --unfurl-dark:       #2A0818;
+
+    /* Hero alias for primary CTA color */
+    --unfurl-hero:       var(--unfurl-plum);
+
+    /* Legacy aliases kept for var() compat */
+    --unfurl-grape:      var(--unfurl-plum);
+    --unfurl-lime:       var(--unfurl-matcha);
+    --unfurl-flamingo:   var(--unfurl-cherry);
+    --unfurl-teal:       var(--unfurl-chocolate);
+    --unfurl-honey:      var(--unfurl-neutral);
+    --unfurl-oat:        var(--unfurl-surface);
+    --unfurl-tar:        var(--unfurl-dark);
+
+    --unfurl-font-display: "Bricolage Grotesque", sans-serif;
+    --unfurl-font-body:    system-ui, -apple-system, "Segoe UI", sans-serif;
+    --unfurl-font-mono:    "IBM Plex Mono", monospace;
+
+    --background: var(--unfurl-surface);
+    --foreground: var(--unfurl-dark);
+    --card: var(--unfurl-surface);
+    --card-foreground: var(--unfurl-dark);
+    --popover: var(--unfurl-surface);
+    --popover-foreground: var(--unfurl-dark);
+    --primary: var(--unfurl-plum);
+    --primary-foreground: #FFFFFF;
+    --secondary: var(--unfurl-matcha);
+    --secondary-foreground: var(--unfurl-dark);
+    --muted: var(--unfurl-neutral);
+    --muted-foreground: rgba(42,8,24,0.45);
+    --accent: var(--unfurl-sage);
+    --accent-foreground: var(--unfurl-dark);
+    --destructive: var(--unfurl-cherry);
+    --destructive-foreground: #FFFFFF;
+    --border: var(--unfurl-neutral);
+    --input: transparent;
+    --input-background: var(--unfurl-surface);
+    --switch-background: var(--unfurl-neutral);
+    --ring: var(--unfurl-plum);
+    --font-weight-medium: 500;
+    --font-weight-normal: 400;
+    --radius: 1.5rem;
+  }
+
+  @theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-input-background: var(--input-background);
+    --color-switch-background: var(--switch-background);
+    --color-ring: var(--ring);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-unfurl-plum:      var(--unfurl-plum);
+    --color-unfurl-matcha:    var(--unfurl-matcha);
+    --color-unfurl-cherry:    var(--unfurl-cherry);
+    --color-unfurl-chocolate: var(--unfurl-chocolate);
+    --color-unfurl-sage:      var(--unfurl-sage);
+    --color-unfurl-neutral:   var(--unfurl-neutral);
+    --color-unfurl-surface:   var(--unfurl-surface);
+    --color-unfurl-dark:      var(--unfurl-dark);
+    --color-unfurl-grape:     var(--unfurl-plum);
+    --color-unfurl-lime:      var(--unfurl-matcha);
+    --color-unfurl-flamingo:  var(--unfurl-cherry);
+    --color-unfurl-teal:      var(--unfurl-chocolate);
+    --color-unfurl-honey:     var(--unfurl-neutral);
+    --color-unfurl-oat:       var(--unfurl-surface);
+    --color-unfurl-tar:       var(--unfurl-dark);
+  }
+
+  @layer base {
+    * { @apply border-border outline-ring/50; }
+    body { @apply bg-background text-foreground; font-family: var(--unfurl-font-body); }
+    html { font-size: var(--font-size); }
+    h1 { font-family: var(--unfurl-font-display); font-size: 32px; font-weight: 600;
+  line-height: 1.05; }
+    h2 { font-family: var(--unfurl-font-display); font-size: 24px; font-weight: 600;
+  line-height: 1.1; }
+    h3 { font-family: var(--unfurl-font-display); font-size: 18px; font-weight: 600;
+  line-height: 1.2; }
+    h4 { font-family: var(--unfurl-font-body); font-size: 16px; font-weight: 600;
+  line-height: 1.3; }
+    label { font-family: var(--unfurl-font-body); font-size: 14px; font-weight: 500;
+  line-height: 1.5; }
+    button { font-family: var(--unfurl-font-body); font-size: 14px; font-weight: 600;
+  line-height: 1.5; }
+    input, textarea { font-family: var(--unfurl-font-body); font-size: 14px; font-weight:
+  400; line-height: 1.5; }
+  }
